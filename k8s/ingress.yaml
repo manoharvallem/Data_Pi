@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: datapi-ingress
+  namespace: datapi
+  annotations:
+    kubernetes.io/ingress.class: "gce"                        # GKE HTTP(S) Load Balancer
+    kubernetes.io/ingress.global-static-ip-name: "datapi-ip" # Reserve a static IP in GCP first
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: datapi-backend
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: datapi-frontend
+                port:
+                  number: 80

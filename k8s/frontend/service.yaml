@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: datapi-frontend
+  namespace: datapi
+spec:
+  selector:
+    app: datapi-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+  type: ClusterIP

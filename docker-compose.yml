@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: datapi
+      POSTGRES_PASSWORD: datapi123
+      POSTGRES_DB: datapi
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U datapi"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: datapi-backend
+    environment:
+      DATABASE_URL: postgresql://datapi:datapi123@postgres:5432/datapi
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    container_name: datapi-frontend
+    ports:
+      - "9000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

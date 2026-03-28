@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: datapi
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard-rwo   # GKE default storage class
+  resources:
+    requests:
+      storage: 5Gi
